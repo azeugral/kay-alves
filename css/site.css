@@ -22,6 +22,9 @@ section{padding:clamp(64px,8.5vw,124px) clamp(18px,4vw,64px) 0;max-width:1440px;
 .marca svg{display:block;width:60px;height:38px}
 /* a faixa preta e a camera: a logo em cima, as fotos saem por baixo */
 .nav,.menu{color:#f4eff3}.nav a:hover,.menu a:hover,.abre:hover{color:var(--agua)}.marca svg{display:block;height:44px;width:auto;fill:var(--agua)}
+/* o nome aparece uma vez so: o K entra no menu quando o topo sai da tela */
+.marca,.desde{grid-area:1/1;transition:opacity var(--e),visibility var(--e)}.marca{opacity:0;visibility:hidden}.passou .marca{opacity:1;visibility:visible}.passou .desde{opacity:0}
+.desde{display:none;justify-self:start;font-size:.93rem;font-weight:550;font-stretch:108%;color:#b9b0b8}
 .hero{height:100svh;min-height:480px;max-width:none;padding:0;display:flex;flex-direction:column;overflow:hidden;--w:min(27vw,(100svh - 66px - var(--l)/4.19 - 40px - 158px)/1.375);--l:min(48vw,54svh)}
 .camera{position:relative;z-index:2;flex:none;background:#0b090b;color:#b9b0b8;padding:66px 0 26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(18px,3vw,46px);border-bottom:3px solid var(--agua)}
 .camera::after{content:"";position:absolute;inset:auto 0 -13px;height:10px;background:linear-gradient(rgba(11,9,11,.34),transparent);pointer-events:none}
@@ -77,11 +80,11 @@ figcaption{text-wrap:balance;line-height:1.35}
 .par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:center;max-width:1080px;margin:0 auto}.par+.par{margin-top:clamp(48px,6vw,88px)}.inv .mold{order:2}
 .par .mold{width:fit-content;max-width:100%;margin:0 auto}.par .mold img{width:auto;max-width:100%;max-height:min(78svh,720px)}.par .txt{text-align:center}.par h3{font:400 clamp(2.1rem,3.4vw,3.1rem)/1.08 Gotica,serif;margin-bottom:16px}.par .txt p{text-wrap:balance}.par .bt{margin-top:10px}
 figcaption b{display:block;font:400 clamp(1.5rem,2.2vw,1.95rem)/1.1 Gotica,serif;color:var(--forte);margin-bottom:4px}
-.quatro .mold img,.tres .mold img{width:100%}.nomao svg{width:min(460px,74vw);height:auto;fill:var(--osso)}
+.quatro .mold img,.tres .mold img{width:100%}.nomao svg{height:84px;width:auto;fill:var(--forte)}
 @media (max-width:900px){.marca svg{height:38px}.par{grid-template-columns:1fr;text-align:center}.inv .mold{order:0}.tres{gap:24px 10px}}
 @media (max-width:560px){.tres{grid-template-columns:1fr 1fr}.tres figure:first-child{grid-column:1/-1}}
 /* celular em pe: uma foto grande por vez */
-@media (orientation:portrait){.hero{--l:min(80vw,46svh);--w:min(91vw,(100svh - 62px - var(--l)/4.19 - 26px - 158px)/1.375)}.camera{grid-template-columns:1fr;justify-items:center;padding:62px 0 20px}.camera span{display:none}.foto+.foto{display:none}}
+@media (orientation:portrait){.hero{--l:min(86vw,46svh);--w:min(94vw,(100svh - 58px - var(--l)/4.19 - 24px - 136px)/1.375)}.camera{grid-template-columns:1fr;justify-items:center;padding:58px 0 18px}.camera span{display:none}.desde{display:block}.hero .lema{font-size:min(1rem,3.75vw);font-stretch:100%;white-space:nowrap}.foto+.foto{display:none}}
 @media (orientation:landscape) and (max-height:500px){.hero{min-height:320px;--l:150px;--w:calc((100svh - 46px - 36px - 14px - 98px)/1.375)}.nav{height:46px}.camera{padding:44px 0 8px}.marca svg{height:32px}.pe{padding-block:6px 8px}.lema{margin-bottom:6px}.hero .bt{min-height:44px}}
 /* fundo vivo LRGZ: textura de tinta que deriva devagar + luz de cor + grão animado.
    Definir no :root  --fv-a (rgb da cor forte) e --fv-b (rgb de uma luz fria/neutra).

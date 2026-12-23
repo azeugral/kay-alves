@@ -22,7 +22,7 @@ pe.addEventListener('change',()=>{vez=0;rolo[0].forEach(([u,t],i)=>{$('.tela img
 /* imagens abaixo da dobra entram logo depois da abertura */
 const solta=()=>{$$('[data-src]').forEach(e=>{e.src=e.dataset.src;e.removeAttribute('data-src')})};
 addEventListener('load',()=>setTimeout(solta,1500));['pointerdown','scroll','keydown'].forEach(e=>addEventListener(e,solta,{once:true,passive:true}));
-const nav=$('.nav');addEventListener('scroll',()=>nav.classList.toggle('desceu',scrollY>30),{passive:true});
+const nav=$('.nav');addEventListener('scroll',()=>{nav.classList.toggle('desceu',scrollY>30);nav.classList.toggle('passou',scrollY>$('.camera').offsetHeight-70)},{passive:true});
 const ob=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ob.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});$$('.sobe').forEach(e=>ob.observe(e));
 /* menu */
 const menu=$('#menu'),abre=$('.abre');const fm=v=>{menu.hidden=!v;abre.setAttribute('aria-expanded',v);abre.textContent=v?'Fechar':'Menu';document.body.style.overflow=v?'hidden':''};
