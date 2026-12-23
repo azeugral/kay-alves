@@ -81,7 +81,14 @@ figcaption{text-wrap:balance;line-height:1.35}
 .par .mold{width:fit-content;max-width:100%;margin:0 auto}.par .mold img{width:auto;max-width:100%;max-height:min(78svh,720px)}.par .txt{text-align:center}.par h3{font:400 clamp(2.1rem,3.4vw,3.1rem)/1.08 Gotica,serif;margin-bottom:16px}.par .txt p{text-wrap:balance}.par .bt{margin-top:10px}
 figcaption b{display:block;font:400 clamp(1.5rem,2.2vw,1.95rem)/1.1 Gotica,serif;color:var(--forte);margin-bottom:4px}
 .quatro .mold img,.tres .mold img{width:100%}.nomao svg{height:84px;width:auto;fill:var(--forte)}
-@media (max-width:900px){.marca svg{height:38px}.par{grid-template-columns:1fr;text-align:center}.inv .mold{order:0}.tres{gap:24px 10px}}
+@media (max-width:900px){.marca svg{height:38px}.inv .mold{order:0}
+/* favoritas lado a lado: foto, titulo, texto e botao alinhados entre as duas */
+.favs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto;column-gap:clamp(10px,3vw,28px);max-width:680px;margin:0 auto}
+.par{display:grid;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0;gap:0;margin:0;text-align:center;align-items:start}.par+.par{margin-top:0}
+.par .txt{display:contents}.par .mold{width:100%}.par .mold img{width:100%;max-height:none;aspect-ratio:.66;object-fit:cover;object-position:50% 12%}.par.inv .mold img{object-position:41% 50%}
+.par h3{font-size:clamp(1.35rem,6vw,2.1rem);margin:14px 0 8px;align-self:center;text-wrap:balance}.par .txt p{font-size:.95rem;line-height:1.45}.par .txt p+p{display:none}
+.par .bt{width:100%;margin-top:14px;padding-left:6px;padding-right:6px;white-space:nowrap;font-size:clamp(.86rem,3.7vw,1rem)}
+.tres{gap:24px 10px}}
 @media (max-width:560px){.tres{grid-template-columns:1fr 1fr}.tres figure:first-child{grid-column:1/-1}}
 /* celular em pe: uma foto grande por vez */
 @media (orientation:portrait){.hero{--l:min(86vw,46svh);--w:min(94vw,(100svh - 58px - var(--l)/4.19 - 24px - 136px)/1.375)}.camera{grid-template-columns:1fr;justify-items:center;padding:58px 0 18px}.camera span{display:none}.desde{display:block}.hero .lema{font-size:min(1rem,3.75vw);font-stretch:100%;white-space:nowrap}.foto+.foto{display:none}}
